@@ -2,6 +2,16 @@
 
 Struttura di base per costruire flussi n8n con Claude Code: n8n in locale con Docker, una cartella condivisa fra progetto e n8n, il collegamento MCP, i subagenti e la protezione delle chiavi.
 
+## Come averne una copia
+
+Su GitHub, in questa pagina: pulsante verde **Use this template**, poi **Create a new repository**. Si sceglie il nome e la visibilità (privata va bene) e si ottiene una copia propria, da clonare sul computer:
+
+```sh
+git clone https://github.com/<proprio-utente>/<nome-copia>.git
+```
+
+Senza account GitHub: pulsante **Code**, poi **Download ZIP**.
+
 ## Cosa contiene
 
 | File o cartella | A cosa serve |
