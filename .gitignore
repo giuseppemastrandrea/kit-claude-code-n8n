@@ -1,0 +1,11 @@
+# Chiavi e preferenze personali
+.env
+.env.local
+CLAUDE.local.md
+.claude/settings.local.json
+
+# File scambiati con n8n: si versionano solo i flussi esportati
+n8n-files/*
+!n8n-files/flussi/
+
+.DS_Store

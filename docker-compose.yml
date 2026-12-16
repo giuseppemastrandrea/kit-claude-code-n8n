@@ -1,0 +1,29 @@
+# n8n in locale, con i dati salvati e una cartella condivisa con il progetto.
+# Avvio:   docker compose up -d      Arresto: docker compose down
+# Interfaccia: http://localhost:5678
+
+services:
+  n8n:
+    # Versione fissata: si cambia qui, dopo aver salvato una copia dei dati.
+    image: docker.n8n.io/n8nio/n8n:2.27.2
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    # Le chiavi di .env.local servono a Claude Code, non a n8n: qui non si passano.
+    # Le credenziali dei servizi si inseriscono nell'interfaccia di n8n, che le cifra.
+    environment:
+      - GENERIC_TIMEZONE=Europe/Rome
+      - TZ=Europe/Rome
+      - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true
+      # I nodi che leggono e scrivono file possono usare solo la cartella condivisa.
+      - N8N_RESTRICT_FILE_ACCESS_TO=/files
+    volumes:
+      # Volume con i dati di n8n (flussi, credenziali cifrate, impostazioni):
+      # resta anche se il container viene cancellato e ricreato.
+      - n8n_data:/home/node/.n8n
+      # Cartella del progetto vista da n8n come /files: i file che il coding agent
+      # scrive in n8n-files/ sono leggibili dai nodi di n8n, e viceversa.
+      - ./n8n-files:/files
+
+volumes:
+  n8n_data:
